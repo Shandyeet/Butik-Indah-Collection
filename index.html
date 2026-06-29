@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Butik Indah Collection ERP - SCM SAP S/4HANA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="login-logo">Butik Indah Collection ERP</div>
+            <div class="login-subtitle">Digital Supply Chain Management berbasis SAP S/4HANA</div>
+
+            <div class="form-group">
+                <label for="username">User ID / Email</label>
+                <input type="text" id="username" class="form-control" value="admin@butikindahcollection.com" placeholder="Masukkan User ID">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" value="SAPHANA01" placeholder="Masukkan Password">
+            </div>
+
+            <div class="form-group">
+                <label for="login-role">Masuk Sebagai (Peran)</label>
+                <select id="login-role" class="form-control">
+                    <option value="Staff">Staf Operasional</option>
+                    <option value="Manager">Manajer SCM</option>
+                </select>
+            </div>
+
+            <button onclick="handleLogin()" class="btn btn-primary btn-block" style="margin-top: 10px;">Masuk Ke Sistem ERP</button>
+
+        </div>
+    </div>
+
+    <div id="app-container">
+
+        <header class="fiori-header">
+            <div class="header-brand">
+                <span class="brand-title">Butik Indah Collection ERP</span>
+            </div>
+            <div class="header-actions">
+                <div class="user-info">
+                    <span id="display-user-name" class="text-bold">Admin</span>
+                    <span id="display-user-role" class="user-role-tag">Staf Operasional</span>
+                </div>
+                <button onclick="handleLogout()" class="btn btn-sm" style="background:#dc3545; color:#fff; border:none;">Keluar</button>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <aside class="sidebar">
+                <ul class="nav-list">
+                    <li class="nav-section-title">Beranda</li>
+                    <li class="nav-item active" onclick="switchModule('dashboard', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Dashboard Overview
+                    </li>
+
+                    <li class="nav-section-title">Proses Bisnis</li>
+                    <li class="nav-item" onclick="switchModule('p2p', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0057a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Purchase-to-Pay (P2P)
+                    </li>
+                    <li class="nav-item" onclick="switchModule('o2c', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e7e34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg> Order-to-Cash (O2C)
+                    </li>
+                    <li class="nav-item" onclick="switchModule('r2r', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00897b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> Record-to-Report (R2R)
+                    </li>
+
+                    <li class="nav-section-title">Manajemen</li>
+                    <li class="nav-item" onclick="switchModule('inventory', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Inventory Management
+                    </li>
+                    <li class="nav-item" onclick="switchModule('supplier', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6a1b9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect><path d="M6 6h.01M6 10h.01M6 14h.01M6 18h.01"></path></svg> Supplier Management
+                    </li>
+                    <li class="nav-item" onclick="switchModule('customer', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d81b60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> Customer Management
+                    </li>
+                    <li class="nav-item" onclick="switchModule('finance', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg> Financial Management
+                    </li>
+
+                    <li class="nav-section-title">Analisis & Strategi</li>
+                    <li class="nav-item" onclick="switchModule('analytics', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#283593" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> SAP Analytics Dashboard
+                    </li>
+                    <li class="nav-item" onclick="switchModule('digital-value', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00acc1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Digital Value Analysis
+                    </li>
+                    <li class="nav-item" onclick="switchModule('risk', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d32f2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Risk Analysis
+                    </li>
+                    <li class="nav-item" onclick="switchModule('roadmap', this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#546e7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg> Implementation Roadmap
+                    </li>
+                </ul>
+            </aside>
+
+            <main class="main-content">
+
+                <!-- MODULE 1: DASHBOARD OVERVIEW -->
+                <div id="module-dashboard" class="app-module active-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Dashboard Overview</h1>
+                            <p>Integrated Supply Chain Management dengan SAP S/4HANA — Butik Indah Collection</p>
+                        </div>
+                        <div class="gap-10 d-flex">
+                            <button class="btn btn-outline" onclick="switchModule('inventory')" style="background:#fff;">Cek Inventori</button>
+                            <button class="btn" onclick="switchModule('p2p')">Buat PR Baru</button>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card success">
+                            <div class="kpi-title">Total Sales</div>
+                            <div class="kpi-value" id="kpi-total-sales">Rp 245.000.000</div>
+                            <div class="kpi-desc">Bulan berjalan</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Total Orders</div>
+                            <div class="kpi-value" id="kpi-total-orders">1.250</div>
+                            <div class="kpi-desc">Pesanan masuk</div>
+                        </div>
+                        <div class="kpi-card info">
+                            <div class="kpi-title">Active Customers</div>
+                            <div class="kpi-value" id="kpi-active-customers">580</div>
+                            <div class="kpi-desc">Pelanggan aktif</div>
+                        </div>
+                        <div class="kpi-card warning">
+                            <div class="kpi-title">Inventory Level</div>
+                            <div class="kpi-value" id="kpi-inventory-level">72%</div>
+                            <div class="kpi-desc">Dari kapasitas gudang</div>
+                        </div>
+                        <div class="kpi-card danger">
+                            <div class="kpi-title">Outstanding Payables</div>
+                            <div class="kpi-value" id="kpi-outstanding-payables">Rp 48.500.000</div>
+                            <div class="kpi-desc">Hutang jatuh tempo</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-title">Outstanding Receivables</div>
+                            <div class="kpi-value" id="kpi-outstanding-receivables">Rp 32.750.000</div>
+                            <div class="kpi-desc">Piutang pelanggan</div>
+                        </div>
+                        <div class="kpi-card success">
+                            <div class="kpi-title">Cash Balance</div>
+                            <div class="kpi-value" id="kpi-cash-balance">Rp 127.800.000</div>
+                            <div class="kpi-desc">Saldo kas operasional</div>
+                        </div>
+                        <div class="kpi-card info">
+                            <div class="kpi-title">Inventory Accuracy</div>
+                            <div class="kpi-value" id="kpi-inventory-accuracy">95%</div>
+                            <div class="kpi-desc">Akurasi stok fisik</div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-title">Komposisi Penjualan Produk</div>
+                            <div style="padding: 10px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom: 5px; font-size:12px;">
+                                    <span>Gamis Premium</span><span class="text-bold">40%</span>
+                                </div>
+                                <div style="width:100%; background:#eee; height:8px; border-radius:4px; margin-bottom:12px;">
+                                    <div style="width: 40%; background:var(--primary-color); height:100%; border-radius:4px;"></div>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom: 5px; font-size:12px;">
+                                    <span>Hijab Pashmina</span><span class="text-bold">30%</span>
+                                </div>
+                                <div style="width:100%; background:#eee; height:8px; border-radius:4px; margin-bottom:12px;">
+                                    <div style="width: 30%; background:var(--info); height:100%; border-radius:4px;"></div>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom: 5px; font-size:12px;">
+                                    <span>Tunik Modern</span><span class="text-bold">18%</span>
+                                </div>
+                                <div style="width:100%; background:#eee; height:8px; border-radius:4px; margin-bottom:12px;">
+                                    <div style="width: 18%; background:var(--success); height:100%; border-radius:4px;"></div>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom: 5px; font-size:12px;">
+                                    <span>Aksesoris Fashion</span><span class="text-bold">12%</span>
+                                </div>
+                                <div style="width:100%; background:#eee; height:8px; border-radius:4px;">
+                                    <div style="width: 12%; background:var(--warning); height:100%; border-radius:4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Tren Penjualan Bulanan (Simulasi)</div>
+                            <div class="chart-svg-container">
+                                <svg width="100%" height="100%" viewBox="0 0 600 180" preserveAspectRatio="none">
+                                    <polyline fill="none" stroke="#C9A84C" stroke-width="3"
+                                        points="50,140 150,100 250,120 350,70 450,50 550,65" />
+                                    <circle cx="50" cy="140" r="5" fill="#A8872E"/>
+                                    <circle cx="150" cy="100" r="5" fill="#A8872E"/>
+                                    <circle cx="250" cy="120" r="5" fill="#A8872E"/>
+                                    <circle cx="350" cy="70" r="5" fill="#A8872E"/>
+                                    <circle cx="450" cy="50" r="5" fill="#A8872E"/>
+                                    <circle cx="550" cy="65" r="5" fill="#A8872E"/>
+                                    <text x="50" y="165" font-size="11" text-anchor="middle" fill="#666">Jan</text>
+                                    <text x="150" y="165" font-size="11" text-anchor="middle" fill="#666">Feb</text>
+                                    <text x="250" y="165" font-size="11" text-anchor="middle" fill="#666">Mar</text>
+                                    <text x="350" y="165" font-size="11" text-anchor="middle" fill="#666">Apr</text>
+                                    <text x="450" y="165" font-size="11" text-anchor="middle" fill="#666">Mei</text>
+                                    <text x="550" y="165" font-size="11" text-anchor="middle" fill="#666">Jun</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg> Notifikasi: Stok Menipis — Segera Lakukan Reorder</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kode Produk</th>
+                                        <th>Nama Produk</th>
+                                        <th>Stok Saat Ini</th>
+                                        <th>Reorder Point</th>
+                                        <th>Satuan</th>
+                                        <th>Status</th>
+                                        <th>Aksi Cepat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-low-stock-table"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Diagram Integrasi Modul SAP S/4HANA</div>
+                        <div class="sap-module-diagram">
+                            <div class="sap-module-box mm">
+                                <div class="module-code">MM</div>
+                                <div class="module-name">Materials Management</div>
+                            </div>
+                            <div class="sap-arrow">⇄</div>
+                            <div class="sap-module-box sd">
+                                <div class="module-code">SD</div>
+                                <div class="module-name">Sales & Distribution</div>
+                            </div>
+                            <div class="sap-arrow">⇄</div>
+                            <div class="sap-module-box fi">
+                                <div class="module-code">FI</div>
+                                <div class="module-name">Financial Accounting</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2: PURCHASE TO PAY (P2P) -->
+                <div id="module-p2p" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Purchase-to-Pay (P2P)</h1>
+                            <p>Proses end-to-end pengadaan barang dari Purchase Requisition hingga pembayaran ke supplier — MM Module SAP S/4HANA</p>
+                        </div>
+                        <button class="btn" onclick="openNewPRModal()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Buat PR Baru</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Workflow P2P — SAP S/4HANA</div>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-code">PR</div>
+                                <div class="step-name">Purchase Requisition</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">PO</div>
+                                <div class="step-name">Purchase Order</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">GR</div>
+                                <div class="step-name">Goods Receipt</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">MIRO</div>
+                                <div class="step-name">Invoice Verification</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">F110</div>
+                                <div class="step-name">Outgoing Payment</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Daftar Purchase Requisition (PR)</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>No. PR</th>
+                                        <th>Tanggal</th>
+                                        <th>Produk</th>
+                                        <th>Supplier</th>
+                                        <th>Total Biaya</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pr-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Daftar Purchase Order (PO)</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>No. PO</th>
+                                        <th>Tanggal</th>
+                                        <th>Supplier</th>
+                                        <th>Nilai</th>
+                                        <th>Syarat Bayar</th>
+                                        <th>Status P2P</th>
+                                        <th>Cetak</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="po-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 3: ORDER TO CASH (O2C) -->
+                <div id="module-o2c" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Order-to-Cash (O2C)</h1>
+                            <p>Proses penjualan dari Sales Order hingga penerimaan pembayaran pelanggan — SD Module SAP S/4HANA</p>
+                        </div>
+                        <button class="btn" onclick="openNewSalesOrderModal()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Buat Sales Order Baru</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Workflow O2C — SAP S/4HANA</div>
+                        <div class="workflow">
+                            <div class="workflow-step">
+                                <div class="step-code">VA01</div>
+                                <div class="step-name">Sales Order</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">VL01N</div>
+                                <div class="step-name">Inventory Check</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">VT01</div>
+                                <div class="step-name">Delivery</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">VF01</div>
+                                <div class="step-name">Billing</div>
+                            </div>
+                            <div class="workflow-arrow">→</div>
+                            <div class="workflow-step">
+                                <div class="step-code">F-28</div>
+                                <div class="step-name">Incoming Payment</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Dashboard Penjualan Real-Time</div>
+                        <div class="kpi-grid" style="margin-bottom:0;">
+                            <div class="kpi-card success">
+                                <div class="kpi-title">Total Sales Orders</div>
+                                <div class="kpi-value" id="so-total">48</div>
+                                <div class="kpi-desc">Bulan Juni 2026</div>
+                            </div>
+                            <div class="kpi-card warning">
+                                <div class="kpi-title">Menunggu Pengiriman</div>
+                                <div class="kpi-value" id="so-pending">12</div>
+                                <div class="kpi-desc">Perlu diproses</div>
+                            </div>
+                            <div class="kpi-card info">
+                                <div class="kpi-title">Dalam Pengiriman</div>
+                                <div class="kpi-value" id="so-delivery">8</div>
+                                <div class="kpi-desc">Sedang dikirim</div>
+                            </div>
+                            <div class="kpi-card success">
+                                <div class="kpi-title">Selesai Dibayar</div>
+                                <div class="kpi-value" id="so-completed">28</div>
+                                <div class="kpi-desc">Lunas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Daftar Sales Order</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>No. SO</th>
+                                        <th>Tanggal</th>
+                                        <th>Pelanggan</th>
+                                        <th>Produk</th>
+                                        <th>Qty</th>
+                                        <th>Total</th>
+                                        <th>Status O2C</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="so-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 4: RECORD TO REPORT (R2R) -->
+                <div id="module-r2r" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Record-to-Report (R2R)</h1>
+                            <p>Siklus akuntansi dari pencatatan transaksi hingga pelaporan keuangan — FI Module SAP S/4HANA</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">General Ledger Balance</div>
+                            <div class="kpi-value">Rp 524.300.000</div>
+                            <div class="kpi-desc">Total saldo buku besar</div>
+                        </div>
+                        <div class="kpi-card danger">
+                            <div class="kpi-title">Accounts Payable</div>
+                            <div class="kpi-value">Rp 48.500.000</div>
+                            <div class="kpi-desc">Hutang usaha</div>
+                        </div>
+                        <div class="kpi-card success">
+                            <div class="kpi-title">Accounts Receivable</div>
+                            <div class="kpi-value">Rp 32.750.000</div>
+                            <div class="kpi-desc">Piutang usaha</div>
+                        </div>
+                        <div class="kpi-card info">
+                            <div class="kpi-title">Cash at Bank</div>
+                            <div class="kpi-value">Rp 127.800.000</div>
+                            <div class="kpi-desc">Saldo bank operasional</div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid-3">
+                        <div class="card">
+                            <div class="card-title">Profit & Loss Statement</div>
+                            <div style="padding:10px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom:8px;">
+                                    <span>Revenue</span><span class="text-bold">Rp 245.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--text-muted);">
+                                    <span>COGS</span><span>-Rp 122.500.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; font-weight:600; border-top:1px solid var(--border-color); padding-top:8px;">
+                                    <span>Gross Profit</span><span style="color:var(--success);">Rp 122.500.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--text-muted);">
+                                    <span>Operating Expenses</span><span>-Rp 45.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="font-weight:700; border-top:1px solid var(--border-color); padding-top:8px;">
+                                    <span>Net Profit</span><span style="color:var(--success);">Rp 77.500.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Balance Sheet</div>
+                            <div style="padding:10px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom:8px; font-weight:600;">
+                                    <span>Assets</span><span>Rp 524.300.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--text-muted); padding-left:15px;">
+                                    <span>Current Assets</span><span>Rp 312.400.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--text-muted); padding-left:15px;">
+                                    <span>Non-Current Assets</span><span>Rp 211.900.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; font-weight:600; border-top:1px solid var(--border-color); padding-top:8px;">
+                                    <span>Liabilities</span><span>Rp 148.500.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; font-weight:600; border-top:1px solid var(--border-color); padding-top:8px;">
+                                    <span>Equity</span><span>Rp 375.800.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Cash Flow</div>
+                            <div style="padding:10px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--success);">
+                                    <span>Operating Cash Flow</span><span>+Rp 85.200.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--danger);">
+                                    <span>Investing Cash Flow</span><span>-Rp 12.500.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:8px; color:var(--danger);">
+                                    <span>Financing Cash Flow</span><span>-Rp 5.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="font-weight:700; border-top:1px solid var(--border-color); padding-top:8px;">
+                                    <span>Net Cash Flow</span><span style="color:var(--success);">+Rp 67.700.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 5: INVENTORY MANAGEMENT -->
+                <div id="module-inventory" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Inventory Management</h1>
+                            <p>Monitor stok barang fashion, reorder point, dan pergerakan barang — MM Module SAP S/4HANA</p>
+                        </div>
+                        <button class="btn" onclick="runMRPCalculation()"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Hitung Reorder Otomatis</button>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">Stock Level</div>
+                            <div class="kpi-value" id="inv-stock-level">2.450</div>
+                            <div class="kpi-desc">Total unit di gudang</div>
+                        </div>
+                        <div class="kpi-card success">
+                            <div class="kpi-title">Incoming Goods</div>
+                            <div class="kpi-value" id="inv-incoming">350</div>
+                            <div class="kpi-desc">Dalam proses pengiriman</div>
+                        </div>
+                        <div class="kpi-card warning">
+                            <div class="kpi-title">Outgoing Goods</div>
+                            <div class="kpi-value" id="inv-outgoing">180</div>
+                            <div class="kpi-desc">Dalam proses pengemasan</div>
+                        </div>
+                        <div class="kpi-card info">
+                            <div class="kpi-title">Top Selling Product</div>
+                            <div class="kpi-value" id="inv-top-selling">Gamis Premium</div>
+                            <div class="kpi-desc">520 unit terjual bulan ini</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Status Stok Produk Fashion</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Produk</th>
+                                        <th>Stok</th>
+                                        <th>Reorder Point</th>
+                                        <th>Safety Stock</th>
+                                        <th>Satuan</th>
+                                        <th>Kondisi</th>
+                                        <th>Lokasi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Rekomendasi Reorder Otomatis (MRP)</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>Produk</th>
+                                        <th>Kebutuhan</th>
+                                        <th>Stok Gudang</th>
+                                        <th>Rekomendasi Order</th>
+                                        <th>Estimasi Biaya</th>
+                                        <th>Supplier</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mrp-table-body">
+                                    <tr>
+                                        <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                                            Klik "Hitung Reorder Otomatis" untuk memuat kalkulasi.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 6: SUPPLIER MANAGEMENT -->
+                <div id="module-supplier" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Supplier Management</h1>
+                            <p>Evaluasi performa mitra vendor fashion — MM Module SAP S/4HANA</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Daftar Supplier & Vendor Rating</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Perusahaan</th>
+                                        <th>Kategori</th>
+                                        <th>Vendor Rating</th>
+                                        <th>Lead Time</th>
+                                        <th>Outstanding Invoice</th>
+                                        <th>Delivery Performance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="supplier-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Purchase History by Supplier</div>
+                        <div class="chart-svg-container">
+                            <svg width="100%" height="100%" viewBox="0 0 600 180" preserveAspectRatio="none">
+                                <rect x="50" y="40" width="80" height="100" fill="#C9A84C" rx="4"/>
+                                <rect x="250" y="60" width="80" height="80" fill="#17a2b8" rx="4"/>
+                                <rect x="450" y="30" width="80" height="110" fill="#28a745" rx="4"/>
+                                <text x="90" y="160" font-size="11" text-anchor="middle" fill="#666">PT Fashion Textile</text>
+                                <text x="290" y="160" font-size="11" text-anchor="middle" fill="#666">PT Hijab Nusantara</text>
+                                <text x="490" y="160" font-size="11" text-anchor="middle" fill="#666">PT Kain Premium</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 7: CUSTOMER MANAGEMENT -->
+                <div id="module-customer" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Customer Management</h1>
+                            <p>Manajemen data pelanggan dan riwayat transaksi — SD Module SAP S/4HANA</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-title">Total Pelanggan</div>
+                            <div class="kpi-value" id="cust-total">580</div>
+                            <div class="kpi-desc">Pelanggan terdaftar</div>
+                        </div>
+                        <div class="kpi-card success">
+                            <div class="kpi-title">Customer Lifetime Value</div>
+                            <div class="kpi-value" id="cust-clv">Rp 2.450.000</div>
+                            <div class="kpi-desc">Rata-rata per pelanggan</div>
+                        </div>
+                        <div class="kpi-card info">
+                            <div class="kpi-title">Repeat Order Rate</div>
+                            <div class="kpi-value" id="cust-repeat">68%</div>
+                            <div class="kpi-desc">Pembelian ulang</div>
+                        </div>
+                        <div class="kpi-card warning">
+                            <div class="kpi-title">Avg. Order Value</div>
+                            <div class="kpi-value" id="cust-aov">Rp 325.000</div>
+                            <div class="kpi-desc">Per transaksi</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Segmentasi Pelanggan</div>
+                        <div style="padding:10px 0;">
+                            <div class="d-flex justify-between" style="margin-bottom:5px;">
+                                <span>Premium (20%)</span><span class="text-bold">116 pelanggan</span>
+                            </div>
+                            <div style="width:100%; background:#eee; height:8px; border-radius:4px; margin-bottom:12px;">
+                                <div style="width:20%; background:var(--primary-color); height:100%; border-radius:4px;"></div>
+                            </div>
+                            <div class="d-flex justify-between" style="margin-bottom:5px;">
+                                <span>Regular (50%)</span><span class="text-bold">290 pelanggan</span>
+                            </div>
+                            <div style="width:100%; background:#eee; height:8px; border-radius:4px; margin-bottom:12px;">
+                                <div style="width:50%; background:var(--info); height:100%; border-radius:4px;"></div>
+                            </div>
+                            <div class="d-flex justify-between" style="margin-bottom:5px;">
+                                <span>Casual (30%)</span><span class="text-bold">174 pelanggan</span>
+                            </div>
+                            <div style="width:100%; background:#eee; height:8px; border-radius:4px;">
+                                <div style="width:30%; background:var(--warning); height:100%; border-radius:4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Daftar Pelanggan & Riwayat Pesanan</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Nama</th>
+                                        <th>Kontak</th>
+                                        <th>Total Pesanan</th>
+                                        <th>Total Belanja</th>
+                                        <th>Segmen</th>
+                                        <th>Terakhir Transaksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 8: FINANCIAL MANAGEMENT -->
+                <div id="module-finance" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Financial Management</h1>
+                            <p>Laporan keuangan real-time — FI Module SAP S/4HANA</p>
+                        </div>
+                    </div>
+
+                    <div class="content-grid-3">
+                        <div class="card">
+                            <div class="card-title">Profit & Loss Statement</div>
+                            <div style="padding:15px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom:10px;">
+                                    <span>Revenue (Penjualan)</span><span class="text-bold">Rp 245.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:10px; color:var(--text-muted);">
+                                    <span>HPP (COGS)</span><span>-Rp 122.500.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:10px; font-weight:600; border-top:1px solid var(--border-color); padding-top:10px;">
+                                    <span>Gross Profit</span><span style="color:var(--success);">Rp 122.500.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:10px; color:var(--text-muted);">
+                                    <span>Biaya Operasional</span><span>-Rp 35.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:10px; color:var(--text-muted);">
+                                    <span>Biaya Marketing</span><span>-Rp 10.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="font-weight:700; border-top:2px solid var(--border-color); padding-top:10px; font-size:16px;">
+                                    <span>Net Profit</span><span style="color:var(--success);">Rp 77.500.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Balance Sheet</div>
+                            <div style="padding:15px 0;">
+                                <div style="margin-bottom:15px;">
+                                    <div class="text-bold" style="margin-bottom:8px;">ASET</div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Kas & Bank</span><span>Rp 127.800.000</span>
+                                    </div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Piutang</span><span>Rp 32.750.000</span>
+                                    </div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Persediaan</span><span>Rp 151.850.000</span>
+                                    </div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Aset Tetap</span><span>Rp 211.900.000</span>
+                                    </div>
+                                </div>
+                                <div style="margin-bottom:15px;">
+                                    <div class="text-bold" style="margin-bottom:8px;">LIABILITAS</div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Hutang Usaha</span><span>Rp 48.500.000</span>
+                                    </div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Hutang Lainnya</span><span>Rp 100.000.000</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-bold" style="margin-bottom:8px;">EKUITAS</div>
+                                    <div class="d-flex justify-between" style="font-weight:700; padding-left:10px;">
+                                        <span>Total Ekuitas</span><span>Rp 375.800.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Cash Flow Statement</div>
+                            <div style="padding:15px 0;">
+                                <div style="margin-bottom:15px;">
+                                    <div class="text-bold" style="margin-bottom:8px;">Operating Activities</div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Penerimaan Kas</span><span>+Rp 212.250.000</span>
+                                    </div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; color:var(--text-muted); padding-left:10px;">
+                                        <span>Pengeluaran Kas</span><span>-Rp 127.050.000</span>
+                                    </div>
+                                    <div class="d-flex justify-between" style="margin-bottom:5px; font-weight:600; padding-left:10px;">
+                                        <span>Net Operating</span><span style="color:var(--success);">+Rp 85.200.000</span>
+                                    </div>
+                                </div>
+                                <div style="margin-bottom:15px;">
+                                    <div class="text-bold" style="margin-bottom:8px;">Investing Activities</div>
+                                    <div class="d-flex justify-between" style="color:var(--danger); padding-left:10px;">
+                                        <span>Pembelian Aset</span><span>-Rp 12.500.000</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-bold" style="margin-bottom:8px;">Financing Activities</div>
+                                    <div class="d-flex justify-between" style="color:var(--danger); padding-left:10px;">
+                                        <span>Pembayaran Pinjaman</span><span>-Rp 5.000.000</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 9: DIGITAL VALUE ANALYSIS -->
+                <div id="module-digital-value" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Digital Value Analysis</h1>
+                            <p>Dampak transformasi digital SAP S/4HANA terhadap bisnis Butik Indah Collection</p>
+                        </div>
+                    </div>
+
+                    <div class="content-grid-full">
+                        <div class="card">
+                            <div class="card-title">Perbandingan Sebelum & Sesudah Implementasi</div>
+                            <div class="value-comparison">
+                                <div class="value-card before">
+                                    <div class="value-label">Before</div>
+                                    <div class="value-metric" style="color:#856404;">70%</div>
+                                    <div class="value-desc">Akurasi Stok Manual</div>
+                                    <div style="height:6px; background:#ffc107; border-radius:3px; margin-top:10px; width:70%;"></div>
+                                </div>
+                                <div class="value-card after">
+                                    <div class="value-label">After</div>
+                                    <div class="value-metric" style="color:#155724;">95%</div>
+                                    <div class="value-desc">Akurasi Stok Real-time</div>
+                                    <div style="height:6px; background:#28a745; border-radius:3px; margin-top:10px; width:95%;"></div>
+                                </div>
+                            </div>
+                            <div class="value-comparison" style="margin-top:15px;">
+                                <div class="value-card before">
+                                    <div class="value-label">Before</div>
+                                    <div class="value-metric" style="color:#856404;">2 Hari</div>
+                                    <div class="value-desc">Lead Time Pengadaan</div>
+                                    <div style="height:6px; background:#ffc107; border-radius:3px; margin-top:10px; width:60%;"></div>
+                                </div>
+                                <div class="value-card after">
+                                    <div class="value-label">After</div>
+                                    <div class="value-metric" style="color:#155724;">1 Hari</div>
+                                    <div class="value-desc">Lead Time Pengadaan</div>
+                                    <div style="height:6px; background:#28a745; border-radius:3px; margin-top:10px; width:90%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">Grafik Dampak Transformasi Digital</div>
+                            <div class="chart-svg-container" style="height:280px; width:100%;">
+                                <svg width="100%" height="100%" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid meet">
+                                    <text x="120" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#333">Akurasi Stok</text>
+                                    <rect x="40" y="50" width="80" height="120" fill="#ffc107" rx="5" opacity="0.85"/>
+                                    <text x="80" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="#856404">70%</text>
+                                    <text x="80" y="205" font-size="11" text-anchor="middle" fill="#999">Sebelum</text>
+                                    <rect x="140" y="10" width="80" height="160" fill="#28a745" rx="5" opacity="0.85"/>
+                                    <text x="180" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="#155724">95%</text>
+                                    <text x="180" y="205" font-size="11" text-anchor="middle" fill="#999">Sesudah</text>
+
+                                    <text x="360" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#333">Lead Time Pengadaan</text>
+                                    <rect x="280" y="50" width="80" height="120" fill="#ffc107" rx="5" opacity="0.85"/>
+                                    <text x="320" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="#856404">2 Hari</text>
+                                    <text x="320" y="205" font-size="11" text-anchor="middle" fill="#999">Sebelum</text>
+                                    <rect x="380" y="90" width="80" height="80" fill="#28a745" rx="5" opacity="0.85"/>
+                                    <text x="420" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="#155724">1 Hari</text>
+                                    <text x="420" y="205" font-size="11" text-anchor="middle" fill="#999">Sesudah</text>
+
+                                    <text x="600" y="30" font-size="13" text-anchor="middle" font-weight="bold" fill="#333">Efisiensi Biaya</text>
+                                    <rect x="520" y="90" width="80" height="80" fill="#ffc107" rx="5" opacity="0.85"/>
+                                    <text x="560" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="#856404">-</text>
+                                    <text x="560" y="205" font-size="11" text-anchor="middle" fill="#999">Sebelum</text>
+                                    <rect x="620" y="30" width="80" height="140" fill="#28a745" rx="5" opacity="0.85"/>
+                                    <text x="660" y="185" font-size="13" text-anchor="middle" font-weight="700" fill="#155724">+35%</text>
+                                    <text x="660" y="205" font-size="11" text-anchor="middle" fill="#999">Sesudah</text>
+
+                                    <line x1="10" y1="225" x2="710" y2="225" stroke="#ddd" stroke-width="1"/>
+                                    <text x="360" y="240" font-size="11" text-anchor="middle" fill="#999">Metrik Bisnis</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 10: RISK ANALYSIS -->
+                <div id="module-risk" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Risk Analysis</h1>
+                            <p>Analisis risiko implementasi SAP S/4HANA — Butik Indah Collection</p>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-title">Matriks Risiko</div>
+                            <div class="chart-svg-container">
+                                <svg width="100%" height="100%" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+                                    <rect x="0" y="0" width="600" height="240" fill="#fafafa" rx="8"/>
+                                    <text x="75" y="35" font-size="12" text-anchor="middle" font-weight="bold" fill="#856404">Resistensi Staf</text>
+                                    <rect x="15" y="50" width="120" height="130" fill="#ffc107" rx="8"/>
+                                    <text x="75" y="120" font-size="16" text-anchor="middle" fill="#856404" font-weight="bold">SEDANG</text>
+                                    <text x="75" y="205" font-size="11" text-anchor="middle" fill="#999">Dampak: 6/10</text>
+                                    <text x="75" y="220" font-size="11" text-anchor="middle" fill="#999">Prob: 7/10</text>
+
+                                    <text x="225" y="35" font-size="12" text-anchor="middle" font-weight="bold" fill="#721c24">Integritas Data</text>
+                                    <rect x="165" y="50" width="120" height="130" fill="#dc3545" rx="8"/>
+                                    <text x="225" y="120" font-size="16" text-anchor="middle" fill="white" font-weight="bold">TINGGI</text>
+                                    <text x="225" y="205" font-size="11" text-anchor="middle" fill="#999">Dampak: 9/10</text>
+                                    <text x="225" y="220" font-size="11" text-anchor="middle" fill="#999">Prob: 8/10</text>
+
+                                    <text x="375" y="35" font-size="12" text-anchor="middle" font-weight="bold" fill="#856404">Biaya Investasi</text>
+                                    <rect x="315" y="50" width="120" height="130" fill="#ffc107" rx="8"/>
+                                    <text x="375" y="120" font-size="16" text-anchor="middle" fill="#856404" font-weight="bold">SEDANG</text>
+                                    <text x="375" y="205" font-size="11" text-anchor="middle" fill="#999">Dampak: 5/10</text>
+                                    <text x="375" y="220" font-size="11" text-anchor="middle" fill="#999">Prob: 6/10</text>
+
+                                    <text x="525" y="35" font-size="12" text-anchor="middle" font-weight="bold" fill="#721c24">Keamanan Data</text>
+                                    <rect x="465" y="50" width="120" height="130" fill="#dc3545" rx="8"/>
+                                    <text x="525" y="120" font-size="16" text-anchor="middle" fill="white" font-weight="bold">TINGGI</text>
+                                    <text x="525" y="205" font-size="11" text-anchor="middle" fill="#999">Dampak: 9/10</text>
+                                    <text x="525" y="220" font-size="11" text-anchor="middle" fill="#999">Prob: 5/10</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">Mitigasi Risiko</div>
+                            <div class="table-responsive">
+                                <table class="sap-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Risiko</th>
+                                            <th>Level</th>
+                                            <th>Strategi Mitigasi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Resistensi Staf</td>
+                                            <td><span class="badge badge-warning">Sedang</span></td>
+                                            <td>Pelatihan bertahap, workshop, pendampingan individu</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Integritas Data</td>
+                                            <td><span class="badge badge-danger">Tinggi</span></td>
+                                            <td>Data cleansing, validasi master data, audit berkala</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Biaya Investasi</td>
+                                            <td><span class="badge badge-warning">Sedang</span></td>
+                                            <td>ROI tracking, anggaran bertahap, prioritisasi modul</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Keamanan Data</td>
+                                            <td><span class="badge badge-danger">Tinggi</span></td>
+                                            <td>Enkripsi, role-based access, backup rutin, VPN</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ketergantungan Vendor</td>
+                                            <td><span class="badge badge-info">Rendah</span></td>
+                                            <td>Dokumentasi, pelatihan internal, SLA ketat</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 11: SAP ANALYTICS DASHBOARD -->
+                <div id="module-analytics" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>SAP Analytics Dashboard</h1>
+                            <p>Visualisasi data bisnis real-time dengan SAP Analytics Cloud</p>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="card">
+                            <div class="card-title">Top Produk</div>
+                            <div style="padding:10px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                        Gamis Premium
+                                    </span><span class="text-bold" style="color:var(--success);">Rp 87.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                        Hijab Pashmina
+                                    </span><span class="text-bold" style="color:var(--success);">Rp 52.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                        Tunik Modern
+                                    </span><span class="text-bold" style="color:var(--success);">Rp 41.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                        Hijab Segi Empat
+                                    </span><span class="text-bold" style="color:var(--success);">Rp 33.000.000</span>
+                                </div>
+                                <div class="d-flex justify-between">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:8px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                                        Aksesoris Fashion
+                                    </span><span class="text-bold" style="color:var(--success);">Rp 24.000.000</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Tren Produk</div>
+                            <div style="padding:10px 0;">
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>Gamis Premium</span>
+                                    <span style="color:#dc3545;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#dc3545" stroke="none" style="vertical-align:middle;margin-right:4px;"><polygon points="12 19 5 5 19 5 12 19"></polygon></svg>
+                                        Turun 12%
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>Hijab Pashmina</span>
+                                    <span style="color:#28a745;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#28a745" stroke="none" style="vertical-align:middle;margin-right:4px;"><polygon points="12 5 19 19 5 19 12 5"></polygon></svg>
+                                        Naik 8%
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>Tunik Modern</span>
+                                    <span style="color:#28a745;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#28a745" stroke="none" style="vertical-align:middle;margin-right:4px;"><polygon points="12 5 19 19 5 19 12 5"></polygon></svg>
+                                        Naik 15%
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-between" style="margin-bottom:14px;">
+                                    <span>Hijab Segi Empat</span>
+                                    <span style="color:#28a745;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#28a745" stroke="none" style="vertical-align:middle;margin-right:4px;"><polygon points="12 5 19 19 5 19 12 5"></polygon></svg>
+                                        Naik 5%
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-between">
+                                    <span>Aksesoris Fashion</span>
+                                    <span style="color:#dc3545;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#dc3545" stroke="none" style="vertical-align:middle;margin-right:4px;"><polygon points="12 19 5 5 19 5 12 19"></polygon></svg>
+                                        Turun 3%
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Rekomendasi Strategi</div>
+                        <div style="padding:10px 0;">
+                            <ol style="padding-left:20px; margin:0; font-size:14px; line-height:1.8;">
+                                <li>Fokus promosi <strong>Gamis Premium</strong> untuk mengatasi tren penurunan 12%</li>
+                                <li>Tingkatkan stok <strong>Tunik Modern</strong> seiring kenaikan 15%</li>
+                                <li>Bundling produk <strong>Hijab + Gamis</strong> untuk cross-selling</li>
+                                <li>Diskon musiman untuk <strong>Aksesoris Fashion</strong> yang turun 3%</li>
+                                <li>Ekspansi variasi <strong>Hijab Pashmina</strong> untuk maksimalkan pertumbuhan 8%</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Analisis Produk Detail</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>Produk</th>
+                                        <th>Terjual</th>
+                                        <th>Revenue</th>
+                                        <th>Margin</th>
+                                        <th>Tren</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analytics-product-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 12: IMPLEMENTATION ROADMAP -->
+                <div id="module-roadmap" class="app-module">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h1>Implementation Roadmap</h1>
+                            <p>Rencana implementasi SAP S/4HANA — Butik Indah Collection (6 Bulan)</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Timeline Implementasi 6 Bulan</div>
+                        <div class="timeline">
+                            <div class="timeline-phase">
+                                <div class="timeline-date">Bulan 1</div>
+                                <div class="timeline-dot">1</div>
+                                <div class="timeline-title">Persiapan & Perencanaan</div>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+                                    Analisis kebutuhan<br>
+                                    Pemetaan proses bisnis<br>
+                                    Persiapan infrastruktur
+                                </div>
+                            </div>
+                            <div class="timeline-phase">
+                                <div class="timeline-date">Bulan 2-3</div>
+                                <div class="timeline-dot">2</div>
+                                <div class="timeline-title">Implementasi O2C</div>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+                                    Konfigurasi SD Module<br>
+                                    Sales Order & Delivery<br>
+                                    Pelatihan staf penjualan
+                                </div>
+                            </div>
+                            <div class="timeline-phase">
+                                <div class="timeline-date">Bulan 4-5</div>
+                                <div class="timeline-dot">3</div>
+                                <div class="timeline-title">Integrasi MM-SD-FI</div>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+                                    Konfigurasi MM & FI<br>
+                                    Integrasi P2P & R2R<br>
+                                    Uji coba end-to-end
+                                </div>
+                            </div>
+                            <div class="timeline-phase">
+                                <div class="timeline-date">Bulan 6</div>
+                                <div class="timeline-dot">4</div>
+                                <div class="timeline-title">Go-Live & Optimasi</div>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+                                    Go-live sistem<br>
+                                    Pendampingan intensif<br>
+                                    Evaluasi & improvement
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Detail Fase Implementasi</div>
+                        <div class="table-responsive">
+                            <table class="sap-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fase</th>
+                                        <th>Aktivitas</th>
+                                        <th>Durasi</th>
+                                        <th>Output</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Fase 1</strong></td>
+                                        <td>Analisis bisnis, pemetaan proses, persiapan infrastruktur, data cleansing</td>
+                                        <td>Bulan 1</td>
+                                        <td>Blueprint & master data</td>
+                                        <td><span class="badge badge-success">Selesai</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fase 2</strong></td>
+                                        <td>Konfigurasi SD, implementasi O2C, pelatihan staf penjualan & gudang</td>
+                                        <td>Bulan 2-3</td>
+                                        <td>O2C live</td>
+                                        <td><span class="badge badge-info">Berjalan</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fase 3</strong></td>
+                                        <td>Konfigurasi MM & FI, integrasi P2P-R2R, uji coba end-to-end</td>
+                                        <td>Bulan 4-5</td>
+                                        <td>Sistem terintegrasi</td>
+                                        <td><span class="badge badge-warning">Jadwal</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Fase 4</strong></td>
+                                        <td>Go-live, cutover, pendampingan, evaluasi dan continuous improvement</td>
+                                        <td>Bulan 6</td>
+                                        <td>Go-live & handover</td>
+                                        <td><span class="badge badge-warning">Jadwal</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL: Buat PR Baru (P2P) -->
+    <div class="modal-overlay" id="modal-new-pr">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Formulir Purchase Requisition Baru</span>
+                <button class="modal-close" onclick="closeNewPRModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="pr-material-select">Pilih Produk</label>
+                    <select id="pr-material-select" class="form-control" onchange="autoFillSupplierRecommendation()"></select>
+                </div>
+                <div class="form-group">
+                    <label for="pr-qty-input">Jumlah Kuantitas</label>
+                    <input type="number" id="pr-qty-input" class="form-control" value="50" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="pr-supplier-input">Supplier Rekomendasi</label>
+                    <input type="text" id="pr-supplier-input" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="pr-notes-input">Catatan Pengadaan</label>
+                    <textarea id="pr-notes-input" class="form-control" rows="3" placeholder="Contoh: Stok menipis untuk koleksi Gamis Premium bulan depan."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeNewPRModal()">Batalkan</button>
+                <button class="btn" onclick="submitNewPR()">Kirim PR ke Manajer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Buat Sales Order Baru (O2C) -->
+    <div class="modal-overlay" id="modal-new-so">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span>Formulir Sales Order Baru (VA01)</span>
+                <button class="modal-close" onclick="closeNewSalesOrderModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="so-customer-select">Pilih Pelanggan</label>
+                    <select id="so-customer-select" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="so-product-select">Pilih Produk</label>
+                    <select id="so-product-select" class="form-control"></select>
+                </div>
+                <div class="form-group">
+                    <label for="so-qty-input">Jumlah</label>
+                    <input type="number" id="so-qty-input" class="form-control" value="2" min="1">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeNewSalesOrderModal()">Batalkan</button>
+                <button class="btn" onclick="submitNewSO()">Buat Sales Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Cetak PO -->
+    <div class="modal-overlay" id="modal-print-po">
+        <div class="modal-box" style="max-width: 750px;">
+            <div class="modal-header">
+                <span>Dokumen Purchase Order</span>
+                <button class="modal-close" onclick="closePrintPOModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="print-preview" id="po-print-area"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePrintPOModal()">Tutup</button>
+                <button class="btn" id="btn-download-pdf" onclick="downloadPOAsPDF()">Unduh PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
